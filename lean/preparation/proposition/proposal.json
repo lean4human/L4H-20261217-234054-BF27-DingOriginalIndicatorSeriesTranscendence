@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $m\\ge 2$, let $a_m\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the sequence with $a_m(0)=0$ and $a_m(1)=1$ that satisfies, for every integer $n\\ge 1$,",
+      "id": "modulus",
+      "lean_fragment": "∀ (m : ℕ), 2 ≤ m → ∀ (f : ℕ → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 2$, let $a_m\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the sequence with $a_m(0)=0$ and $a_m(1)=1$ that satisfies, for every integer $n\\ge 1$,",
+      "id": "coefficients-and-initial-values",
+      "lean_fragment": "f 0 = 0 ∧ f 1 = 1 ∧ ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_m(2n)=a_m(n),\\qquad a_m(2n+1)=a_m(n)+a_m\\bigl(n+\\varepsilon_m(n)\\bigr),\n$$\nwhere $\\varepsilon_m(n)=0$ if $m\\mid a_m(n)$ and $\\varepsilon_m(n)=1$ otherwise.",
+      "id": "indicator-recurrence",
+      "lean_fragment": "      f (2 * n) = f n ∧\n        f (2 * n + 1) = f n + f (n + if m ∣ f n then 0 else 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the ordinary generating series $A_m(x)=\\sum_{n\\ge 0}a_m(n)x^n$ is transcendental over $\\mathbb{Q}(x)$ in the formal Laurent series field $\\mathbb{Q}((x))$.",
+      "id": "transcendence",
+      "lean_fragment": "    Transcendental (RatFunc ℚ)\n      ((PowerSeries.mk (fun n => (f n : ℚ)) : PowerSeries ℚ) : LaurentSeries ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-296d17d5e799b5c33ad47032a6c8fde8f3b74ebb",
+  "reading": {
+    "en": {
+      "contribution": "The result establishes transcendence over the rational function field for every integer modulus at least two.",
+      "credit": "Yubo Ding posed the question. Trureturing supplied the formal proof for the original indicator family.",
+      "motivation": "Ding asks how to characterize generating series from recurrences driven by their own coefficients.",
+      "statement": "For every integer $m\\ge 2$, let $a_m\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the sequence with $a_m(0)=0$ and $a_m(1)=1$ that satisfies, for every integer $n\\ge 1$,\n$$\na_m(2n)=a_m(n),\\qquad a_m(2n+1)=a_m(n)+a_m\\bigl(n+\\varepsilon_m(n)\\bigr),\n$$\nwhere $\\varepsilon_m(n)=0$ if $m\\mid a_m(n)$ and $\\varepsilon_m(n)=1$ otherwise.\n\nProve that the ordinary generating series $A_m(x)=\\sum_{n\\ge 0}a_m(n)x^n$ is transcendental over $\\mathbb{Q}(x)$ in the formal Laurent series field $\\mathbb{Q}((x))$.",
+      "title": "Transcendence of Ding’s original indicator series for every modulus"
+    },
+    "zh": {
+      "contribution": "该结果证明每个至少为二的整数模数对应的原指标生成级数在有理函数域上均为超越。",
+      "credit": "Yubo Ding 提出问题。Trureturing 给出原指标族的形式化证明。",
+      "motivation": "Ding 询问如何刻画由自身系数决定递推规则的生成级数。",
+      "statement": "对每个整数 $m\\ge 2$，设 $a_m\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ 为满足 $a_m(0)=0$、$a_m(1)=1$，且对每个整数 $n\\ge 1$ 满足下列递推式的数列：\n$$\na_m(2n)=a_m(n),\\qquad a_m(2n+1)=a_m(n)+a_m\\bigl(n+\\varepsilon_m(n)\\bigr),\n$$\n其中，当 $m\\mid a_m(n)$ 时，$\\varepsilon_m(n)=0$，否则 $\\varepsilon_m(n)=1$。\n\n证明普通生成级数 $A_m(x)=\\sum_{n\\ge 0}a_m(n)x^n$ 在形式洛朗级数域 $\\mathbb{Q}((x))$ 中是 $\\mathbb{Q}(x)$ 上的超越元。",
+      "title": "Ding 原始指示序列生成函数在所有模数下的超越性"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-234054-BF27-DingOriginalIndicatorSeriesTranscendence",
+  "review_scope": {
+    "boundary_cases": "The modulus 2 and composite moduli are included. Indices 0 and 1 have explicit values, and the recurrence starts at parent n = 1. For example, a_m(2) = 1 and a_m(3) = 2 for every allowed m. At n = 3 the two odd branches give a_2(7) = 4 and a_3(7) = 3.",
+    "correspondence": {
+      "conclusion": "The ordinary generating series is transcendental over ℚ(x) in the field ℚ((x)) via the Laurent expansion at zero.",
+      "correspondence": "The paper defines a_m by its recurrence and initial values. The Lean proposition quantifies over f satisfying those equations. Existence and uniqueness identify this f with a_m for every allowed m. PowerSeries.mk places f n in degree n via the natural-to-rational cast, and the Laurent series coercion preserves those coefficients.",
+      "definitions": "The coefficient sequence is natural-valued with initial values 0 and 1. For n ≥ 1, a_m(2n) = a_m(n) and a_m(2n+1) = a_m(n) + a_m(n + 1_{m∤a_m(n)}). The ordinary generating series has coefficient a_m(n) at x^n, viewed as a rational number.",
+      "hypotheses": "The modulus is an integer at least 2. The Lean variable m is natural, which covers exactly these moduli under 2 ≤ m. The function f satisfies both initial conditions and both recurrence equations for every positive natural n.",
+      "reviewer": "site-review-V4igT4XTTOnSwHrzIhaN8YenI3l5utmbPTuq-S7wKZI",
+      "scope": "The admitted clause concerns only the original indicator family. The other series in Question 5, the minimal 2-Mahler equations, and algebraic independence relative to Stern’s series lie outside this target. The saved open-as-of reference credits Ding as of the paper date, and its prior-solution reference credits the later Trureturing theorem.",
+      "source_statement": "Ding, arXiv:2612.17056v2, §13, Question 5, p. 41, asks, among other things, for transcendence over Q(x) of the generating function of the original mod-m indicator sequence. Section 10, Eq. (10.1) and its preceding text, p. 31, define the sequence."
+    },
+    "dependencies": "The target uses two Mathlib imports, the LaurentSeries and RatFunc scopes, and Mathlib’s standard power series coercion and rational-function algebra on Laurent series. The paper supplies the statement, and the pinned Upstream.lean supplies prior-solution evidence. This is a textual source audit.",
+    "domains": "Natural indices and natural coefficient values represent the paper’s N₀ → N₀. The coefficient cast gives a series in ℚ[[x]], whose image in ℚ((x)) has zero coefficients in negative degrees. RatFunc ℚ is the base field ℚ(x).",
+    "nonvacuity": "For any allowed m, set a_m(0) = 0 and a_m(1) = 1, then define each subsequent term in increasing index order. For an even index 2n ≥ 2, n < 2n. For an odd index 2n+1 ≥ 3, both possible lookups n and n+1 are < 2n+1. The values already computed determine the divisibility test and the new term, giving existence and uniqueness by strong induction. Upstream.lean lines 34–92 also give a recursive definition, an inhabitant sourceSolution, and uniqueness.",
+    "preparer": "site-publication-296d17d5e799b5c33ad47032a6c8fde8f3b74ebb",
+    "reviewer": "site-review-V4igT4XTTOnSwHrzIhaN8YenI3l5utmbPTuq-S7wKZI",
+    "source_sha256": "957ff518acd91004c46e38c6020bf0a0a10d39234d9bce6305667122582d0bd6",
+    "target_digest": "8b4660d1a36d4a619e2160af186989bebc5d24e9fabe2757a5a44d55ba6c258c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "arXiv:2612.17056v2, Section 13, Question 5, original indicator series transcendence clause, p. 41. Section 10, equation (10.1), p. 31.",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding posed Question 5. The cited Trureturing theorem proves the original indicator series is transcendental over the rational function field for every integer modulus at least two. Its first conjunct supplies this result.",
+    "revision": "296d17d5e799b5c33ad47032a6c8fde8f3b74ebb",
+    "sha256": "957ff518acd91004c46e38c6020bf0a0a10d39234d9bce6305667122582d0bd6"
+  },
+  "source_digest": "957ff518acd91004c46e38c6020bf0a0a10d39234d9bce6305667122582d0bd6",
+  "sources": {
+    "README.md": {
+      "sha256": "957ff518acd91004c46e38c6020bf0a0a10d39234d9bce6305667122582d0bd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.Localization.Integral\n\nopen scoped LaurentSeries RatFunc\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 2 ≤ m → ∀ (f : ℕ → ℕ),\n    (f 0 = 0 ∧ f 1 = 1 ∧ ∀ n : ℕ, 0 < n →\n      f (2 * n) = f n ∧\n        f (2 * n + 1) = f n + f (n + if m ∣ f n then 0 else 1)) →\n    Transcendental (RatFunc ℚ)\n      ((PowerSeries.mk (fun n => (f n : ℚ)) : PowerSeries ℚ) : LaurentSeries ℚ)\n",
+    "state": "preparing",
+    "target_digest": "8b4660d1a36d4a619e2160af186989bebc5d24e9fabe2757a5a44d55ba6c258c"
+  },
+  "target_id": "proposition"
+}
